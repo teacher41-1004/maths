@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Matematika PSAS Kelas X</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2433;--mut:#5d6b82;--ac:#1f4e8c;--acl:#e6eefa;--ok:#1e8a4c;--okl:#dff5e8;--bad:#c0392b;--badl:#fbe3e0;--bd:#d3dbe8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--card:#1a2230;--tx:#e8edf5;--mut:#9aa8bd;--ac:#7fb0f0;--acl:#22324a;--ok:#4cc585;--okl:#17352a;--bad:#ff7f70;--badl:#3d2220;--bd:#2d3a4f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161f;--card:#1a2230;--tx:#e8edf5;--mut:#9aa8bd;--ac:#7fb0f0;--acl:#22324a;--ok:#4cc585;--okl:#17352a;--bad:#ff7f70;--badl:#3d2220;--bd:#2d3a4f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1050px;margin:0 auto;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:1.2rem;margin:0}.st{display:flex;gap:8px;font-size:.9rem}
+.st span{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:3px 12px}
+.bar{height:8px;background:var(--bd);border-radius:5px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.tag{font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+h3{margin:2px 0 10px;font-size:1.05rem;color:var(--ac)}
+.f{background:var(--acl);border-radius:10px;padding:10px 12px;margin:6px 0 12px;font-size:1.05rem;font-weight:600}
+ol{margin:6px 0 12px;padding-left:20px}li{margin:2px 0}
+.ex{border-left:4px solid var(--ac);padding:4px 12px;color:var(--mut)}
+.qn{font-size:1.25rem;margin:8px 0 14px;line-height:1.7;overflow-wrap:anywhere}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--okl)}.opt.bad{border-color:var(--bad);background:var(--badl)}
+.fb{min-height:24px;font-weight:600;margin:8px 0}
+.btn{font:inherit;font-weight:600;background:var(--ac);color:var(--bg);border:0;border-radius:10px;padding:10px 20px;cursor:pointer}
+.end{text-align:center;padding:30px 10px}.sol{margin-top:10px;background:var(--acl);border-radius:10px;padding:10px 12px;color:var(--tx);font-weight:400;line-height:1.7}.big{font-size:2.6rem;font-weight:700;color:var(--ac)}
+</style></head><body><div class="wrap">
+<header><h1>Game Matematika PSAS Kelas X</h1><div class="st"><span>Skor: <b id="sc">0</b></span><span>Beruntun: <b id="sk">0</b></span><span id="no"></span></div></header>
+<div class="bar"><i id="pg"></i></div>
+<div id="app"></div></div>
+<script>
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[r(0,a.length-1)];
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const N=x=>String(x).replace('-','−'),pw=(a,n)=>`${a}<sup>${N(n)}</sup>`;
+const O=(ans,c,fm=x=>x)=>{const s=[ans];for(const x of c)if(!s.includes(x)&&s.length<4)s.push(x);
+ if(typeof ans=='number')for(let i=1;s.length<4;i++)for(const x of[ans+i,ans-i])if(!s.includes(x)&&s.length<4)s.push(x);
+ const o=sh(s.map(fm));return{o,c:o.indexOf(fm(ans))}};
+function poly(a,b,c){let s='';[[a,'x<sup>2</sup>'],[b,'x'],[c,'']].forEach(([k,v])=>{if(!k)return;const m=Math.abs(k),co=(m==1&&v)?'':m;
+ s+=s?` ${k<0?'−':'+'} ${co}${v}`:`${k<0?'−':''}${co}${v}`});return s}
+const E=(b,c)=>poly(1,b,c)+' = 0',lg=a=>`<sup>${a}</sup>log`;
+const RS=(u,v)=>{[u,v]=[u,v].sort((x,y)=>x-y);return`x = ${N(u)} atau x = ${N(v)}`};
+const fx=v=>'x = '+N(v),fr=(n,d)=>`${n==1?'':n}π${d==1?'':'/'+d}`;
+const G=[
+()=>{const a=pk([2,3,5]),m=r(2,9),n=r(2,9);return{q:`${pw(a,m)} × ${pw(a,n)} = …`,s:`Basis sama (${a}) → pangkat dijumlahkan<br>${m} + ${n} = ${m+n}<br>Jawaban: ${pw(a,m+n)}`,...O(pw(a,m+n),[pw(a,m*n),pw(a,Math.abs(m-n)),pw(a,m+n+1),pw(a*a,m+n)])}},
+()=>{const a=pk([2,3,5]),m=r(2,9),n=r(2,9);return{q:`${pw(a,m)} ÷ ${pw(a,-n)} = …`,s:`Basis sama → pangkat dikurangi: ${m} − (−${n}) = ${m} + ${n} = ${m+n}<br>Jawaban: ${pw(a,m+n)}`,...O(pw(a,m+n),[pw(a,m-n),pw(a,-(m+n)),pw(a,m*n),pw(a,n-m)])}},
+()=>{const a=pk([2,3,5]),n=r(2,4);return{q:`${pw(a,-n)} = …`,s:`${pw(a,-n)} = 1/${pw(a,n)} = 1/${a**n}<br>Jawaban: 1/${a**n}`,...O(`1/${a**n}`,[`−${a**n}`,`1/${a*n}`,`${a**n}`,`−1/${a**n}`])}},
+()=>{const k=r(2,7),m=pk([2,3,5,6,7]);return{q:`√${k*k*m} = …`,s:`${k*k*m} = ${k*k} × ${m}, dan √${k*k} = ${k}<br>Jawaban: ${k}√${m}`,...O(`${k}√${m}`,[`${m}√${k}`,`${k*2}√${m}`,`${k+1}√${m}`,`${k}√${m+1}`])}},
+()=>{const p=r(3,9),q=r(1,p-1),s=pk([1,-1]),a=pk([2,3,5,6,7]);return{q:`${p}√${a} ${s>0?'+':'−'} ${q}√${a} = …`,s:`Akar sama (√${a}) → koefisien ${p} ${s>0?'+':'−'} ${q} = ${p+s*q}<br>Jawaban: ${p+s*q}√${a}`,...O(`${p+s*q}√${a}`,[`${p*q}√${a}`,`${p-s*q}√${a}`,`${p+s*q}√${a*2}`,`${p+q+1}√${a}`])}},
+()=>{const b=pk([2,3,5,7]),k=r(2,9);return{q:`Rasionalkan: ${k*b}/√${b} = …`,s:`Kalikan dengan √${b}/√${b}: ${k*b}√${b} / ${b}<br>${k*b} ÷ ${b} = ${k}<br>Jawaban: ${k}√${b}`,...O(`${k}√${b}`,[`${k*b}√${b}`,`${k}`,`${k+1}√${b}`,`${b}√${k}`])}},
+()=>{const a=pk([2,3]),n=r(2,4),k=r(1,3);return{q:`${lg(a)} (x + ${k}) = ${n}. Nilai x = …`,s:`Ubah ke pangkat: x + ${k} = ${a}<sup>${n}</sup> = ${a**n}<br>x = ${a**n} − ${k} = ${a**n-k}`,...O(a**n-k,[a*n-k,a**n+k,a**n,n-k,a**n-k+1],fx)}},
+()=>{const a=pk([2,3,5]),p=r(2,5),q=r(1,p-1),s=pk([1,-1]);return{q:`${lg(a)} ${a**p} ${s>0?'+':'−'} ${lg(a)} ${a**q} = …`,s:`${lg(a)} ${a**p} = ${p} dan ${lg(a)} ${a**q} = ${q}<br>${p} ${s>0?'+':'−'} ${q} = ${p+s*q}`,...O(p+s*q,[p*q,p-s*q,p+q+1,a*(p+s*q)])}},
+()=>{let u=r(-6,6)||2,v=r(-6,6)||3;if(u==v)v=u+1||2;return{q:`Akar-akar dari ${E(-(u+v),u*v)} adalah …`,s:`Cari dua bilangan: jumlah = ${N(-(u+v))}, kali = ${N(u*v)}<br>Yaitu ${N(-u)} dan ${N(-v)} → (x ${u>0?'−':'+'} ${Math.abs(u)})(x ${v>0?'−':'+'} ${Math.abs(v)}) = 0<br>${RS(u,v)}`,...O(RS(u,v),[RS(-u,-v),RS(u,-v),RS(-u,v),RS(u+1,v+1)])}},
+()=>{const i=r(0,2),T=['Dua akar real berbeda (D > 0)','Dua akar real kembar (D = 0)','Tidak punya akar real (D < 0)'];let a=1,b,c;
+ if(i==0){b=r(3,7);c=r(-5,2)}else if(i==1){a=pk([1,2]);const k=r(1,5);b=-2*a*k;c=a*k*k}else{b=r(-3,3);c=r(3,9)}
+ return{q:`Jenis akar dari ${poly(a,b,c)} = 0 adalah …`,s:`a = ${a}, b = ${N(b)}, c = ${N(c)}<br>D = (${N(b)})² − 4·${a}·(${N(c)}) = ${b*b-4*a*c}<br>${T[i]}`,...O(T[i],[...T.filter((_,j)=>j!=i),'Tidak dapat ditentukan'])}},
+()=>{const u=r(1,6),v=r(1,6),S=u+v,P=u*v;return{q:`Akar-akar x<sub>1</sub> dan x<sub>2</sub> dari ${E(-S,P)}. Nilai x<sub>1</sub><sup>2</sup> + x<sub>2</sub><sup>2</sup> = …`,s:`S = ${S}, P = ${P}<br>x₁² + x₂² = S² − 2P = ${S}² − 2(${P}) = ${S*S-2*P}`,...O(S*S-2*P,[S*S+2*P,S*S-P,S*S,S+P])}},
+()=>{const u=r(1,6),v=r(-6,6)||1;return{q:`Persamaan kuadrat yang akar-akarnya ${N(u)} dan ${N(v)} adalah …`,s:`Jumlah = ${N(u)} + (${N(v)}) = ${N(u+v)}; kali = ${N(u*v)}<br>x² − (${N(u+v)})x + (${N(u*v)}) = 0<br>${E(-(u+v),u*v)}`,...O(E(-(u+v),u*v),[E(u+v,u*v),E(-(u+v),-u*v),E(u+v,-u*v),E(-(u+v),u*v+1)])}},
+()=>{const a=r(1,3),b=r(-5,5),c=r(-5,5),k=r(2,4);return{q:`f(x) = ${poly(a,b,c)}. Nilai f(${k}) = …`,s:`f(${k}) = ${a}(${k})² + (${b})(${k}) + (${c})<br>= ${N(a*k*k)} + (${N(b*k)}) + (${N(c)}) = ${N(a*k*k+b*k+c)}`,...O(a*k*k+b*k+c,[a*k+b*k+c,a*k*k+b*k-c,a*k*k-b*k+c,a*k*k+b+c])}},
+()=>{const a=r(1,2),h=pk([-4,-3,-2,-1,1,2,3,4]),b=-2*a*h,c=r(-5,5);return{q:`Sumbu simetri grafik f(x) = ${poly(a,b,c)} adalah …`,s:`a = ${a}, b = ${N(b)}<br>x = −b/(2a) = −(${N(b)})/(2·${a}) = ${N(h)}`,...O(h,[-h,-b,b,h+1],fx)}},
+()=>{const a=pk([2,3,5]),p=r(2,4),k=r(1,6);let q=pk([-4,-3,-2,-1,1,2,3,4]);while(p*k+q<1)q=pk([1,2,3,4]);const t=p*k+q;
+ return{q:`${a}<sup>${p}x ${q<0?'−':'+'} ${Math.abs(q)}</sup> = ${pw(a,t)}. Nilai x = …`,s:`Basis sama → samakan pangkat: ${p}x ${q<0?'−':'+'} ${Math.abs(q)} = ${t}<br>${p}x = ${t} ${q<0?'+':'−'} ${Math.abs(q)} = ${p*k}<br>x = ${k}`,...O(k,[k+1,k-1,p*k,k+q],fx)}},
+()=>{const a=pk([2,3,5]),m=r(2,4);return{q:`f(x) = ${a}<sup>x + ${m}</sup>. Nilai f(−1) = …`,s:`f(−1) = ${a}<sup>−1 + ${m}</sup> = ${pw(a,m-1)} = ${a**(m-1)}`,...O(a**(m-1),[a**(m+1),a**m-1,a**m,a*(m-1)])}},
+()=>{const[n,d]=pk([[1,6],[1,4],[1,3],[2,3],[3,4],[5,6],[3,2],[5,4],[1,2],[5,3]]),g=180*n/d;return{q:`${n==1?'':n}π/${d} rad = …`,s:`π = 180° → ${n==1?'':n}π/${d} = ${n==1?'':n}·180°/${d} = ${g}°`,...O(g,[g*2,g+45,g+30,Math.abs(g-45)],v=>v+'°')}},
+()=>{const g=pk([30,45,60,90,120,135,150,210,225,240,270,300]),d0=(a,b)=>b?d0(b,a%b):a,k=d0(g,180),n=g/k,d=180/k;return{q:`${g}° = … rad`,s:`${g}° × π/180° = ${g}π/180 = ${fr(n,d)} rad`,...O(fr(n,d),[fr(d,n),fr(n+1,d),fr(n,d+1),fr(2*n,d)])}},
+()=>{const[a,b,c]=pk([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),k=r(1,3);return{q:`Segitiga ABC siku-siku di A, AB = ${a*k} cm, AC = ${b*k} cm, BC = ${c*k} cm. Nilai tan B = …`,s:`tan B = depan/samping = AC/AB = ${b*k}/${a*k} = ${b}/${a}`,...O(`${b}/${a}`,[`${a}/${b}`,`${b}/${c}`,`${a}/${c}`,`${c}/${a}`])}},
+()=>{const L=2*r(5,30),al=pk([30,45,60]),v={30:`${L/2}`,45:`${L/2}√2`,60:`${L/2}√3`};return{q:`Benang layang-layang panjangnya ${L} m dan membentuk sudut ${al}° terhadap tanah. Tinggi layang-layang = … m`,s:`sin ${al}° = ${{30:'½',45:'½√2',60:'½√3'}[al]}<br>Tinggi = ${L} × sin ${al}° = ${v[al]} m`,...O(v[al],[...Object.values(v).filter(x=>x!=v[al]),`${L}`])}}];
+const T=[
+['Eksponen: perkalian basis sama','a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup>',['Pastikan basisnya sama','Jumlahkan pangkatnya','Tulis basis dengan pangkat baru'],'2<sup>3</sup> × 2<sup>4</sup> = 2<sup>3+4</sup> = 2<sup>7</sup>'],
+['Eksponen: pembagian pangkat negatif','a<sup>m</sup> ÷ a<sup>−n</sup> = a<sup>m−(−n)</sup> = a<sup>m+n</sup>',['Basis sama: pangkat dikurangi','Minus bertemu minus menjadi plus','Jumlahkan pangkatnya'],'3<sup>5</sup> ÷ 3<sup>−2</sup> = 3<sup>5+2</sup> = 3<sup>7</sup>'],
+['Pangkat negatif','a<sup>−n</sup> = 1 / a<sup>n</sup>',['Ubah pangkat negatif menjadi pecahan 1/a<sup>n</sup>','Hitung a<sup>n</sup>'],'2<sup>−3</sup> = 1/2<sup>3</sup> = 1/8'],
+['Menyederhanakan bentuk akar','√(k² · m) = k√m',['Cari faktor kuadrat sempurna','Tarik akarnya keluar','Sisanya tetap di dalam akar'],'√50 = √(25 × 2) = 5√2'],
+['Operasi hitung bentuk akar','p√a ± q√a = (p ± q)√a',['Pastikan bilangan dalam akar sama','Jumlahkan/kurangkan koefisiennya','Akarnya tetap'],'7√3 − 4√3 = (7 − 4)√3 = 3√3'],
+['Merasionalkan penyebut','a/√b = a/√b × √b/√b = a√b / b',['Kalikan atas dan bawah dengan √b','Penyebut √b × √b = b','Sederhanakan pecahan'],'10/√5 = 10√5/5 = 2√5'],
+['Persamaan logaritma','<sup>a</sup>log y = n ⟺ y = a<sup>n</sup>',['Ubah ke bentuk pangkat','Hitung a<sup>n</sup>','Selesaikan persamaan untuk x'],'<sup>2</sup>log (x + 1) = 3 → x + 1 = 2<sup>3</sup> = 8 → x = 7'],
+['Sifat logaritma','<sup>a</sup>log a<sup>p</sup> = p',['Tulis tiap bilangan sebagai pangkat dari basisnya','Nilai log = pangkatnya','Jumlahkan/kurangkan nilainya'],'<sup>2</sup>log 8 + <sup>2</sup>log 4 = 3 + 2 = 5'],
+['Akar persamaan kuadrat (a = 1)','x² + bx + c = (x + p)(x + q), p + q = b, p · q = c',['Cari dua bilangan: jumlah = b, kali = c','Tulis bentuk faktor','Akar: x = −p atau x = −q'],'x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 atau x = 3'],
+['Jenis akar (diskriminan)','D = b² − 4ac',['Tentukan a, b, c','Hitung D','D &gt; 0 berbeda, D = 0 kembar, D &lt; 0 tidak real'],'x² − 4x + 4 = 0 → D = 16 − 16 = 0 → dua akar real kembar'],
+['Jumlah &amp; hasil kali akar','x₁ + x₂ = −b/a,  x₁·x₂ = c/a,  x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂',['Cari S = x₁ + x₂ dan P = x₁ · x₂','Masukkan ke S² − 2P'],'x² − 5x + 6 = 0 → S = 5, P = 6 → 25 − 12 = 13'],
+['Menyusun persamaan kuadrat','x² − (x₁ + x₂)x + x₁x₂ = 0',['Hitung jumlah akar','Hitung hasil kali akar','Masukkan ke rumus'],'Akar 2 dan 3: jumlah 5, kali 6 → x² − 5x + 6 = 0'],
+['Nilai fungsi kuadrat','f(k) = a·k² + b·k + c',['Ganti setiap x dengan k','Hitung pangkat dahulu','Kalikan lalu jumlahkan'],'f(x) = x² − 3x + 2 → f(3) = 9 − 9 + 2 = 2'],
+['Sumbu simetri parabola','x = −b / (2a)',['Tentukan a dan b','Masukkan ke rumus'],'f(x) = x² − 6x + 5 → x = −(−6)/(2·1) = 3'],
+['Persamaan eksponen (basis sama)','a<sup>f(x)</sup> = a<sup>g(x)</sup> ⟹ f(x) = g(x)',['Pastikan basis sama','Samakan pangkatnya','Selesaikan persamaan linear'],'2<sup>x+1</sup> = 2<sup>3</sup> → x + 1 = 3 → x = 2'],
+['Fungsi eksponen f(−1)','f(−1): ganti x dengan −1',['Ganti x = −1 pada pangkat','Sederhanakan pangkat','Hitung nilainya'],'f(x) = 3<sup>x+2</sup> → f(−1) = 3<sup>−1+2</sup> = 3<sup>1</sup> = 3'],
+['Radian ke derajat','π rad = 180°',['Ganti π dengan 180°','Hitung'],'π/3 rad = 180°/3 = 60°'],
+['Derajat ke radian','sudut° × π/180°',['Kalikan dengan π/180','Sederhanakan pecahan'],'45° = 45π/180 = π/4 rad'],
+['Tangen segitiga siku-siku','tan θ = depan / samping',['Tentukan sudut yang ditanya','Depan = di hadapan sudut','Samping = menempel pada sudut (bukan miring)','Bagi depan dengan samping'],'Siku-siku di A, AB = 4, AC = 3 → tan B = AC/AB = 3/4'],
+['Layang-layang (sinus)','tinggi = benang × sin α<br>sin 30° = ½,  sin 45° = ½√2,  sin 60° = ½√3',['Tinggi adalah sisi depan sudut','sin α = tinggi / benang','Tinggi = benang × sin α'],'Benang 20 m, α = 30° → 20 × ½ = 10 m']];
+const $=id=>document.getElementById(id);let Q,i,sc,sk,done;
+function start(){Q=[...Array(40)].map((_,k)=>({t:T[k>>1],...G[k>>1]()}));i=0;sc=0;sk=0;show()}
+function show(){done=false;$('sc').textContent=sc;$('sk').textContent=sk;$('pg').style.width=(i/40*100)+'%';
+ if(i>=40){const p=sc/4;$('no').textContent='Selesai';$('app').innerHTML=`<div class="card end"><div class="tag">Hasil akhir</div><div class="big">${sc} / 400</div><p>${p>=90?'Luar biasa! Kamu siap PSAS.':p>=70?'Bagus! Ulangi bab yang masih salah.':p>=50?'Cukup baik. Latih lagi rumusnya.':'Ayo belajar lagi, pelajari rumus di sebelah kiri.'}</p><button class="btn" id="re">Main lagi (angka baru)</button></div>`;$('re').onclick=start;return}
+ const q=Q[i],[t,f,c,e]=q.t;$('no').textContent=`Soal ${i+1} / 40`;
+ $('app').innerHTML=`<div class="grid"><div class="card"><div class="tag">Rumus &amp; cara</div><h3>${t}</h3><div class="f">${f}</div><b>Cara:</b><ol>${c.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ex"><b>Contoh:</b><br>${e}</div></div>
+ <div class="card"><div class="tag">Soal ${i+1} (angka ${i%2?'kedua':'pertama'} untuk cara ini)</div><div class="qn">${q.q}</div><div id="op">${q.o.map((x,k)=>`<button class="opt" data-k="${k}">${'ABCD'[k]}. ${x}</button>`).join('')}</div><div class="fb" id="fb"></div><button class="btn" id="nx" style="display:none">${i==39?'Lihat hasil':'Lanjut'}</button></div></div>`;
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(+b.dataset.k));$('nx').onclick=()=>{i++;show()}}
+function ans(k){if(done)return;done=true;const q=Q[i],bs=document.querySelectorAll('.opt');bs.forEach(b=>b.disabled=true);bs[q.c].classList.add('ok');
+ if(k==q.c){sk++;sc+=10;$('fb').style.color='var(--ok)';$('fb').textContent=sk>2?`Benar! +10 (beruntun ${sk}🔥)`:'Benar! +10'}
+ else{sk=0;bs[k].classList.add('bad');$('fb').style.color='var(--bad)';$('fb').innerHTML='Belum tepat. Jawaban benar: '+'ABCD'[q.c]+`.<div class="sol"><b>Cara penyelesaian:</b><br>${q.s}</div>`}
+ $('sc').textContent=sc;$('sk').textContent=sk;$('pg').style.width=((i+1)/40*100)+'%';$('nx').style.display='inline-block'}
+start();
+</script></body></html>
